@@ -1,3 +1,4 @@
+import './App.css';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Container,
@@ -15,36 +16,63 @@ import axios from 'axios';
 
 const theme = createTheme({
   palette: {
-    mode: 'dark',
+    mode: 'light',
     primary: {
-      main: '#90caf9',
+      main: '#6a5acd', // soft purple
     },
     background: {
-      default: '#121212',
-      paper: '#1E1E1E',
+      default: '#f0f2f5', // light gray background
+      paper: '#ffffff',
     },
   },
   typography: {
-    fontFamily: '"Roboto", "Segoe UI", sans-serif',
+    fontFamily: '"Poppins", "Segoe UI", sans-serif',
   },
   components: {
     MuiTextField: {
       styleOverrides: {
         root: {
           '& .MuiOutlinedInput-root': {
-            backgroundColor: '#2D2D2D',
+            backgroundColor: '#ffffff',
+            borderRadius: '12px',
+            boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
             '&:hover': {
-              backgroundColor: '#353535',
+              backgroundColor: '#fafafa',
             },
             '&.Mui-focused': {
-              backgroundColor: '#353535',
+              backgroundColor: '#fafafa',
             },
+          },
+        },
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+    root: {
+      backgroundColor: '#333333',
+      borderRadius: '999px',   // pill-shaped
+      padding: '10px 26px',
+      fontWeight: 600,
+      textTransform: 'none',
+      color: 'white',
+      boxShadow: '0 4px 10px rgba(0,0,0,0.15)',
+      transition: 'all 0.2s ease-in-out',
+      '&:hover': {
+        backgroundColor: '#000000',
+        boxShadow: '0 6px 15px rgba(0,0,0,0.25)',
+      },
+      '&.Mui-disabled': {
+        backgroundColor: '#999999', // dark gray instead of light gray
+        color: '#fff',              // keep text visible
+        opacity: 0.7,  
           },
         },
       },
     },
   },
 });
+
+
 
 function App() {
   const [code, setCode] = useState('');
@@ -144,13 +172,31 @@ function App() {
   );
 
   return (
-    <ThemeProvider theme={theme}>
-      <Box sx={{ 
-        display: 'flex', 
-        flexDirection: 'column', 
-        height: '100vh',
-        backgroundColor: 'background.default' 
-      }}>
+  <ThemeProvider theme={theme}>
+    {/* Header Bar */}
+   <Box
+  sx={{
+    background: 'linear-gradient(90deg, #6a5acd, #42a5f5)',
+    padding: '12px 20px',
+    color: 'white',
+    fontWeight: 600,
+    fontSize: '20px',
+    fontFamily: '"Poppins", "Segoe UI", sans-serif',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.15)',
+    textAlign: 'center' // ✅ centers the text
+  }}
+>
+  AI Code Reviewer
+</Box>
+
+
+    {/* Main Container */}
+    <Box sx={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      height: 'calc(100vh - 60px)',
+    }}>
+
         {/* Messages Area */}
         <Box sx={{ 
           flex: 1, 
